@@ -1,5 +1,5 @@
 resource "aws_instance" "roboshop" {
-  count                  = length(var.instances)
+  count                  = length(var.instances)  #it will take the count value automatically based on howmany values of instances we gave in var.instances
   ami                    = var.ami_id # left and right side names no need to be same.
   instance_type          = var.environment == "dev" ? "t3.micrp" : "t3.small"
   vpc_security_group_ids = [aws_security_group.allow_all.id]
@@ -40,4 +40,17 @@ resource "aws_security_group" "allow_all" {
     }
   )
 }
+
+#functions
+# 1) min(1,2,3)   it will gives minimum number.
+# 2) max(2,3,4)   it will gives maximum number.
+# 3) element(["a", "b", "c"], 1)   it will gives 1st element.
+# 4) split(" ", ["devops devsecops"])   it will splits the sentence to words with space.
+# 5) join(" ", ["devops", "with", "aws"])   it will join the words to sentence with space.
+# 6) merge it will merge the values means adds the value.
+# 7) lookup it is used to find already available values.
+# 8) toset it will change the list(string) to set.
+# 9) length it will count the number of values.
+#....etc
+
 
